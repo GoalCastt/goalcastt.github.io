@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammed Adam | IT Support, Field Engineering & Hardware Specialist</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #26354d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --border: #334155;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 90px 0 70px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Sections */
+    section {
+      padding: 70px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    /* Case Study Label */
+    .project-meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .contact-item h4 {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .contact-item p,
+    .contact-item a {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 60px 0 50px;
+      }
+      .contact-box {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Muhammed Adam <span>/ GoalCast Xpro</span></div>
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#lab">Learning Lab</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Available for Remote IT Support &amp; Field Infrastructure Consulting</div>
+        <h1>IT Support, <span>Field Engineering</span> &amp; Hardware Specialist</h1>
+        <p>
+          Based in Abuja, Nigeria and operating through <strong>QIB Consulting Limited</strong>.
+          I bridge hands-on hardware diagnostics, RFID asset-tracking deployments, CCTV surveillance,
+          and enterprise networking—while continuously advancing into embedded systems and avionics.
+        </p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">View Case Studies</a>
+          <a href="https://wa.me/2347066750550" class="btn btn-secondary" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <a href="mailto:Goalcast2121@gmail.com" class="btn btn-secondary">Email Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Services & Skills -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <h2>Core Capabilities</h2>
+          <p>Practical technical execution across physical hardware, network infrastructure, and digital consulting.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>IT Support &amp; Hardware Diagnostics</h3>
+            <p>
+              End-to-end workstation and server troubleshooting, BIOS/UEFI &amp; storage controller diagnostics,
+              OS recovery, fleet maintenance, and hardware procurement advisory.
+            </p>
+            <div class="tag-list">
+              <span class="tag">PC Diagnostics</span>
+              <span class="tag">NVMe / SATA</span>
+              <span class="tag">Workstation Specs</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>RFID Asset-Tracking &amp; Configuration</h3>
+            <p>
+              Physical mounting, RF reader IP configuration, antenna tuning, and staff onboarding
+              for enterprise and agricultural asset/livestock tracking deployments.
+            </p>
+            <div class="tag-list">
+              <span class="tag">RFID Hardware</span>
+              <span class="tag">IP Configuration</span>
+              <span class="tag">Asset Tagging</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>CCTV &amp; Structured Cabling</h3>
+            <p>
+              Surveillance camera mounting, clean structured wiring, PoE switch integration,
+              NVR/DVR setup, remote viewing access, and backup power planning.
+            </p>
+            <div class="tag-list">
+              <span class="tag">CCTV Mounting</span>
+              <span class="tag">PoE Networks</span>
+              <span class="tag">NVR Setup</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects / Case Studies -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured Projects &amp; Technical Work</h2>
+          <p>Selected deployments, diagnostics, and hardware architecture research.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="project-meta">Field Deployment &bull; IoT / RFID</div>
+            <h3>Multi-Phase Roof-Mounted RFID Asset-Tracking System</h3>
+            <p>
+              <strong>Problem:</strong> Need for reliable automated tracking across physical assets and entry points.<br />
+              <strong>Solution:</strong> Executed roof-mounted reader installation, IP/network configuration, signal validation,
+              and hands-on staff training for ongoing asset-tagging operations.
+            </p>
+            <div class="tag-list">
+              <span class="tag">RFID Readers</span>
+              <span class="tag">LAN/IP Setup</span>
+              <span class="tag">Staff Training</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="project-meta">Surveillance &bull; Infrastructure</div>
+            <h3>Enterprise CCTV &amp; Structured Network Cabling</h3>
+            <p>
+              <strong>Problem:</strong> Unreliable monitoring and messy cabling causing frequent camera downtime.<br />
+              <strong>Solution:</strong> Deployed properly terminated Cat6 cabling, PoE switching, UPS power backup,
+              and secure remote monitoring across NVR systems.
+            </p>
+            <div class="tag-list">
+              <span class="tag">CCTV</span>
+              <span class="tag">Cat6 Cabling</span>
+              <span class="tag">UPS Power</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="project-meta">Hardware Analysis &bull; GoalCast Xpro</div>
+            <h3>CPU &amp; Platform Architecture Breakdowns</h3>
+            <p>
+              Publishes technical threads under <strong>GoalCast Xpro</strong> analyzing modern desktop and mobile
+              processors—including AMD Ryzen X3D, Intel Core Ultra, and Qualcomm Snapdragon X2 series—to deliver
+              practical buying recommendations.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Ryzen X3D</span>
+              <span class="tag">Intel Core Ultra</span>
+              <span class="tag">Snapdragon X2</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="project-meta">Digital Transformation &bull; QIB Consulting</div>
+            <h3>Area Council Unified IT Ecosystem Proposal</h3>
+            <p>
+              Structured a phased modernization framework combining Document Management Systems (DMS),
+              encrypted VoIP/chat intercoms, automated revenue collection gateways, and citizen self-service portals.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Systems Architecture</span>
+              <span class="tag">VoIP &amp; DMS</span>
+              <span class="tag">E-Payment Integration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Lab -->
+    <section id="lab">
+      <div class="container">
+        <div class="section-header">
+          <h2>Learning Lab &amp; Technical Roadmap</h2>
+          <p>Active areas of self-directed study and hands-on experimentation.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Enterprise Networking</h3>
+            <p>VLAN segmentation, routing &amp; switching fundamentals, firewall rules, and VoIP Quality of Service (QoS).</p>
+          </div>
+          <div class="card">
+            <h3>Avionics &amp; Embedded Systems</h3>
+            <p>Exploring flight telemetry, sensor integration, and open-source hardware ecosystems (ArduPilot / PX4 fundamentals).</p>
+          </div>
+          <div class="card">
+            <h3>Advanced Hardware &amp; Linux</h3>
+            <p>Deepening board-level diagnostics, power delivery tracing, and Linux server administration for self-hosted tools.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <h2>Get in Touch</h2>
+          <p>Open for IT support retainers, RFID/CCTV deployments, hardware consulting, and remote roles.</p>
+        </div>
+        <div class="contact-box">
+          <div class="contact-item">
+            <h4>Email</h4>
+            <a href="mailto:Goalcast2121@gmail.com">Goalcast2121@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <h4>Phone / WhatsApp</h4>
+            <a href="https://wa.me/2347066750550" target="_blank" rel="noopener">+234 706 675 0550</a>
+          </div>
+          <div class="contact-item">
+            <h4>Location</h4>
+            <p>Abuja, FCT, Nigeria</p>
+          </div>
+          <div class="contact-item">
+            <h4>Company</h4>
+            <p>QIB Consulting Limited</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Muhammed Adam (GoalCast Xpro) &bull; QIB Consulting Limited. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
